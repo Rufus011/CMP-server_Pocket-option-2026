@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cmp-server-pocket-option-2026"
+version = "0.1.0"
+description = "Modern async client + MCP server for the PocketOption WebSocket API."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Rufus011" }]
+keywords = ["pocketoption", "trading", "binary-options", "mcp", "async", "websocket"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial",
+    "Typing :: Typed",
+]
+
+# Core runtime — enough to import the client and run the MCP server.
+dependencies = [
+    "python-socketio[asyncio_client]>=5.11",
+    "pydantic>=2.0",
+    # mcp 2.0 (stable ~2026-07-27) is a breaking rework (e.g. `from mcp.server
+    # import MCPServer` replaces `FastMCP`). Pin below it until we migrate.
+    "mcp>=1.28,<2",
+]
+
+[project.optional-dependencies]
+# LLM runner scripts (run_gpt.py / run_grok.py / run_any.py).
+agents = ["openai-agents>=0.18"]
+# Browser-based session auto-capture (auth.py). Also run: playwright install chromium
+browser = ["playwright>=1.40"]
+# Everything a contributor needs.
+dev = [
+    "pytest>=7.4",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.5",
+    "mypy>=1.8",
+]
+
+[project.urls]
+Homepage = "https://github.com/Rufus011/CMP-server_Pocket-option-2026"
+Issues = "https://github.com/Rufus011/CMP-server_Pocket-option-2026/issues"
+
+[project.scripts]
+# `pip install .` then run either of these from anywhere.
+pocketoption-mcp = "cmp_server_pocket_option_2026.mcp_server:main"
+pocketoption-login = "cmp_server_pocket_option_2026.auth:_main"
+
+[tool.setuptools]
+packages = ["cmp_server_pocket_option_2026"]
+
+[tool.setuptools.package-data]
+cmp_server_pocket_option_2026 = ["py.typed"]
+
+# --------------------------------------------------------------------------- tools
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-q"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+# pyflakes (real bugs), pycodestyle, isort, bugbear. pyupgrade (UP) is left out
+# on purpose: the target is 3.10 and its rewrites are pure style, not correctness.
+select = ["E", "F", "I", "B"]
+ignore = ["E501"]  # line length is handled by the formatter, not the linter
+
+[tool.mypy]
+python_version = "3.10"
+warn_unused_configs = true
+warn_redundant_casts = true
+ignore_missing_imports = true   # socketio / mcp / agents ship partial or no stubs
+check_untyped_defs = true

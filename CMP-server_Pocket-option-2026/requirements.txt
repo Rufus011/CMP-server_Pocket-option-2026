@@ -1,0 +1,33 @@
+# ============================================================================
+#  cmp_server_pocket_option_2026 — dependencies / зависимости
+#  Install everything with:  python -m pip install -r requirements.txt
+#  Установить всё командой:   python -m pip install -r requirements.txt
+# ============================================================================
+
+# --- CORE (always required) / ОСНОВНОЕ (нужно всегда) -----------------------
+python-socketio[asyncio_client]>=5.11   # WebSocket transport to PocketOption
+pydantic>=2.0                           # typed data models
+
+# --- MCP server (Claude Code, Cursor, …) / MCP-сервер -----------------------
+# Needed to expose the tools to Claude / Cursor / other MCP hosts.
+# Нужно, чтобы отдать инструменты Claude / Cursor / другим MCP-хостам.
+mcp>=1.28,<2                            # MCP server; <2 pins below the breaking v2 (stable ~2026-07-27)
+
+# --- LLM runners (run_gpt.py / run_grok.py / run_any.py) --------------------
+# Needed ONLY if you drive GPT / Grok / another LLM via the runner scripts.
+# Нужно ТОЛЬКО если запускаешь GPT / Grok / другую модель через run_*.py.
+openai-agents>=0.18
+
+# ============================================================================
+#  OPTIONAL / ОПЦИОНАЛЬНОЕ — install only if you want these features
+# ============================================================================
+
+# Browser session auto-capture (auth.py) — log in once, session auto-saved.
+# Автозахват сессии через браузер (auth.py) — логинишься один раз, сессия сохраняется.
+# After installing, also run:  playwright install chromium
+# После установки выполни также:  playwright install chromium
+# playwright>=1.40
+
+# TradingView data for non-OTC pairs is a SEPARATE tool, not a pip package:
+# Данные TradingView для обычных пар — ОТДЕЛЬНЫЙ инструмент, не pip-пакет:
+#   install `uv` from https://astral.sh/uv  /  установи `uv` с https://astral.sh/uv

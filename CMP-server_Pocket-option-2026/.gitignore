@@ -1,0 +1,47 @@
+# --- Python -----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+*.egg
+
+# --- Virtual environments ---------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+
+# --- IDE / editor -----------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+*~
+
+# --- Test / type / lint caches ----------------------------------------------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Project runtime artifacts (SECRETS + generated data) -------------------
+# The session file contains your account token = full account access. Never commit.
+sessions/
+# The model's own notebooks and shared boards are runtime state, not source.
+strategies/
+skills/
+opinions.json
+messages.json
+# Protocol dumps captured for debugging can contain account context.
+dump.jsonl
+*.log
+
+# --- Environment ------------------------------------------------------------
+.env
+
+# --- Claude Code ------------------------------------------------------------
+# Personal, machine-specific project memory (the shared CLAUDE.md IS committed).
+CLAUDE.local.md
+.claude/settings.local.json

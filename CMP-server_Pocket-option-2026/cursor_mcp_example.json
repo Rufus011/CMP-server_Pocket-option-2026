@@ -1,0 +1,28 @@
+{
+  "_comment": "Cursor MCP config. Same format as Claude. Put this at ~/.cursor/mcp.json (global) or .cursor/mcp.json (per project). Edit paths + PO_SSID. Windows paths use double backslashes. The MCP format is nearly identical across hosts (Claude, Cursor, Windsurf, VS Code), so this block works with minor location changes.",
+
+  "mcpServers": {
+
+    "pocketoption": {
+      "command": "C:\\Users\\Rufus\\Desktop\\проект покет\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "cmp_server_pocket_option_2026.mcp_server"],
+      "cwd": "C:\\Users\\Rufus\\Desktop\\проект покет",
+      "env": {
+        "PO_SSID": "42[\"auth\",{\"session\":\"PUT_YOUR_DEMO_SESSION_HERE\",\"isDemo\":1,\"uid\":000,\"platform\":2,\"isFastHistory\":true,\"isOptimized\":true}]",
+        "PO_ALLOW_REAL": "0",
+        "AGENT_NAME": "claude"
+      }
+    },
+
+    "tradingview": {
+      "_comment": "OPTIONAL — extra data for NON-OTC pairs. Needs `uv` (https://astral.sh/uv). No TradingView account. Remove this block if unwanted. First launch cold-installs the package (slow once); retry if it times out the first time. Python <= 3.13.",
+      "command": "uv",
+      "args": [
+        "tool", "run",
+        "--from", "tradingview-mcp-server",
+        "tradingview-mcp"
+      ]
+    }
+
+  }
+}
