@@ -46,7 +46,7 @@ async def main() -> None:
             *(po.candles(asset.symbol, tf, count=50) for tf in timeframes.values())
         )
         print("\nLatest candle per timeframe:")
-        for (name, tf), candles in zip(timeframes.items(), results):
+        for (name, tf), candles in zip(timeframes.items(), results, strict=True):
             last = candles[-1]
             trend = "up" if last.close >= last.open else "down"
             avg = sma(candles, 14)

@@ -7,7 +7,7 @@ name = "cmp-server-pocket-option-2026"
 version = "0.1.0"
 description = "Modern async client + MCP server for the PocketOption WebSocket API."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { file = "LICENSE" }
 authors = [{ name = "Rufus011" }]
 keywords = ["pocketoption", "trading", "binary-options", "mcp", "async", "websocket"]
@@ -17,7 +17,6 @@ classifiers = [
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -73,11 +72,11 @@ asyncio_mode = "auto"
 
 [tool.ruff]
 line-length = 100
-target-version = "py39"
+target-version = "py310"
 
 [tool.ruff.lint]
 # pyflakes (real bugs), pycodestyle, isort, bugbear. pyupgrade (UP) is left out
-# on purpose: the target is 3.9 and its rewrites are pure style, not correctness.
+# on purpose: the target is 3.10 and its rewrites are pure style, not correctness.
 select = ["E", "F", "I", "B"]
 ignore = ["E501"]  # line length is handled by the formatter, not the linter
 

@@ -17,10 +17,10 @@ Three separate knobs — none of them is your local default, and none should be
 
 - `.python-version` → the interpreter **this checkout** uses (`3.13`). `uv` and
   `pyenv` read it when creating the venv. Do not edit unless the user asks.
-- `requires-python = ">=3.9"` in `pyproject.toml` → the range the **package**
+- `requires-python = ">=3.10"` in `pyproject.toml` → the range the **package**
   supports. Deliberately broad. Do NOT narrow it or bump it to your interpreter.
-- `ruff target-version = py39`, `mypy python_version = 3.10` → the **oldest**
-  version we lint/type-check for. Do NOT raise these; it would silently drop 3.9
+- `ruff target-version = py310`, `mypy python_version = 3.10` → the **oldest**
+  version we lint/type-check for. Do NOT raise these; it would silently drop 3.10
   compatibility.
 
 The optional TradingView MCP server needs Python ≤ 3.13, so never pin above 3.13.

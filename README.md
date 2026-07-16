@@ -4,7 +4,7 @@
 
 <br/>
 
-[![Python](https://img.shields.io/badge/python-3.9_–_3.13-00ff00?style=for-the-badge&logo=python&logoColor=white&labelColor=000000)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/python-3.10_–_3.13-00ff00?style=for-the-badge&logo=python&logoColor=white&labelColor=000000)](https://www.python.org/)
 [![MCP](https://img.shields.io/badge/MCP-compatible-00ffff?style=for-the-badge&labelColor=000000)](https://modelcontextprotocol.io/)
 [![License](https://img.shields.io/badge/license-MIT-0066ff?style=for-the-badge&labelColor=000000)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-72_passing-00ff00?style=for-the-badge&labelColor=000000)](tests/)
@@ -159,7 +159,7 @@ ruff check .                         # lint
 mypy cmp_server_pocket_option_2026   # type-check
 ```
 
-The suite is deliberately **offline**: it swaps the transport for a fake and feeds captured-shape events into the client, validating parsing, routing, safety guards and secret-redaction without ever touching PocketOption. CI runs all three on Python **3.9 / 3.11 / 3.12 / 3.13**.
+The suite is deliberately **offline**: it swaps the transport for a fake and feeds captured-shape events into the client, validating parsing, routing, safety guards and secret-redaction without ever touching PocketOption. CI runs all three on Python **3.10 / 3.11 / 3.12 / 3.13**.
 
 > Runtime artifacts (`sessions/`, `strategies/`, `opinions.json`, `dump.jsonl`) are git-ignored. `sessions/` holds your account token — **never commit or share it.**
 

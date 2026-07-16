@@ -1,4 +1,0 @@
-# Adds a "Sponsor" button to the repo. Bybit isn't a native GitHub option, so we
-# point the button at the Support section of the README (which holds the crypto
-# donation details). Replace with a direct link/page if you have one.
-custom: ["https://github.com/Rufus011/CMP-server_Pocket-option-2026#-support-development"]

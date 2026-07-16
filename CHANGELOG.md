@@ -19,6 +19,12 @@ already updated. The broker-facing names (`PocketOption`, `PO_SSID`, and the
 ## 0.1.0 — hardening & packaging pass
 
 ### Fixed
+- **Minimum Python raised to 3.10 (CI caught this).** `requires-python` claimed `>=3.9`,
+  but the `mcp` dependency itself requires >=3.10 — so a 3.9 install could never resolve
+  (`No matching distribution found for mcp<2,>=1.28`). Updated `requires-python`, the
+  trove classifiers, ruff's `target-version` (py310), the CI matrix (3.10–3.13) and the
+  docs to match reality.
+
 - **client.py:** `result()` referenced `OrderError` without importing it — a
   timeout on an unknown deal raised `NameError` instead of a clear error. Imported.
 - **models.py:** `Asset.expirations` could contain duplicate durations; now
